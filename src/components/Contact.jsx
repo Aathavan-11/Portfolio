@@ -20,10 +20,10 @@ export default function Contact() {
 
     emailjs
       .send(
-        "service_cav3ycn",   // 🔥 replace
-        "template_wdrhnds",  // 🔥 replace
+        "YOUR_SERVICE_ID",   // 🔥 replace
+        "YOUR_TEMPLATE_ID",  // 🔥 replace
         form,
-        "PPg-JF0hI7qE8YmsL"    // 🔥 replace
+        "YOUR_PUBLIC_KEY"    // 🔥 replace
       )
       .then(
         () => {
@@ -55,14 +55,37 @@ export default function Contact() {
 
       <div className="grid md:grid-cols-2 gap-10 mt-10 max-w-5xl mx-auto">
 
-        {/* LEFT - DETAILS */}
+        {/* LEFT - MY DETAILS */}
         <div className="p-6 rounded-xl bg-black/40 border border-gray-700">
           <h3 className="text-xl text-cyan-300 font-semibold mb-4">
             My Details
           </h3>
 
           <p className="mt-2">
-            📧 <span className="text-gray-300">your-email@example.com</span>
+            📧{" "}
+            <a
+              href="mailto:guhanaathavan@gmail.com"
+              className="text-cyan-400 hover:underline"
+            >
+              guhanaathavan@gmail.com
+            </a>
+          </p>
+
+          <p className="mt-2">
+            📱{" "}
+            <a
+              href="tel:+917397593097"
+              className="text-cyan-400 hover:underline"
+            >
+              +91 7397593097
+            </a>
+          </p>
+
+          <p className="mt-2">
+            📍{" "}
+            <span className="text-gray-300">
+              Chennai, Tamil Nadu, India
+            </span>
           </p>
 
           <p className="mt-2">
@@ -73,19 +96,19 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="text-cyan-400 hover:underline"
             >
-              LinkedIn
+              LinkedIn Profile
             </a>
           </p>
 
           <p className="mt-2">
             💻{" "}
             <a
-              href="https://github.com/"
+              href="https://github.com/Aathavan-11"
               target="_blank"
               rel="noopener noreferrer"
               className="text-cyan-400 hover:underline"
             >
-              GitHub
+              GitHub Profile
             </a>
           </p>
         </div>
@@ -135,13 +158,13 @@ export default function Contact() {
             Send Message 🚀
           </button>
 
-          {/* STATUS MESSAGE */}
           {status && (
             <p className="mt-3 text-sm text-center text-green-400">
               {status}
             </p>
           )}
         </form>
+
       </div>
     </motion.section>
   );
