@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import emailjs from "emailjs-com";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -9,31 +8,29 @@ export default function Contact() {
     message: "",
   });
 
-  const [status, setStatus] = useState("");
+  const phoneNumber = "917397593097";
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const handleWhatsApp = () => {
+    if (!form.name || !form.message) {
+      alert("Please fill at least name and message!");
+      return;
+    }
 
-    emailjs
-      .send(
-        "YOUR_SERVICE_ID",   // 🔥 replace
-        "YOUR_TEMPLATE_ID",  // 🔥 replace
-        form,
-        "YOUR_PUBLIC_KEY"    // 🔥 replace
-      )
-      .then(
-        () => {
-          setStatus("Message sent successfully ✅");
-          setForm({ name: "", email: "", message: "" });
-        },
-        () => {
-          setStatus("Failed to send ❌");
-        }
-      );
+    const text = encodeURIComponent(
+      `Hi Guhan,
+
+Name: ${form.name}
+Email: ${form.email}
+
+Message:
+${form.message}`
+    );
+
+    window.open(`https://wa.me/${phoneNumber}?text=${text}`, "_blank");
   };
 
   return (
@@ -42,9 +39,9 @@ export default function Contact() {
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      viewport={{ once: true }}
       className="pt-20 p-10 bg-gray-900 text-white"
     >
+      {/* TITLE */}
       <h2 className="text-3xl text-cyan-400 font-bold text-center">
         Contact
       </h2>
@@ -55,7 +52,7 @@ export default function Contact() {
 
       <div className="grid md:grid-cols-2 gap-10 mt-10 max-w-5xl mx-auto">
 
-        {/* LEFT - MY DETAILS */}
+        {/* LEFT SIDE */}
         <div className="p-6 rounded-xl bg-black/40 border border-gray-700">
           <h3 className="text-xl text-cyan-300 font-semibold mb-4">
             My Details
@@ -82,10 +79,7 @@ export default function Contact() {
           </p>
 
           <p className="mt-2">
-            📍{" "}
-            <span className="text-gray-300">
-              Chennai, Tamil Nadu, India
-            </span>
+            📍 Chennai, Tamil Nadu, India
           </p>
 
           <p className="mt-2">
@@ -113,11 +107,8 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* RIGHT - FORM */}
-        <form
-          onSubmit={sendEmail}
-          className="p-6 rounded-xl bg-black/40 border border-gray-700"
-        >
+        {/* RIGHT SIDE */}
+        <div className="p-6 rounded-xl bg-black/40 border border-gray-700">
           <h3 className="text-xl text-cyan-300 font-semibold mb-4">
             Work Together 🚀
           </h3>
@@ -128,7 +119,6 @@ export default function Contact() {
             placeholder="Enter your name"
             value={form.name}
             onChange={handleChange}
-            required
             className="w-full p-2 mb-3 rounded bg-gray-800 border border-gray-600 focus:outline-none focus:border-cyan-400"
           />
 
@@ -138,7 +128,6 @@ export default function Contact() {
             placeholder="Enter your email"
             value={form.email}
             onChange={handleChange}
-            required
             className="w-full p-2 mb-3 rounded bg-gray-800 border border-gray-600 focus:outline-none focus:border-cyan-400"
           />
 
@@ -147,23 +136,16 @@ export default function Contact() {
             placeholder="Describe your idea / project"
             value={form.message}
             onChange={handleChange}
-            required
             className="w-full p-2 mb-3 rounded bg-gray-800 border border-gray-600 focus:outline-none focus:border-cyan-400"
           />
 
           <button
-            type="submit"
-            className="w-full bg-cyan-500 py-2 rounded-lg hover:bg-cyan-600 transition shadow-cyan-500/50 hover:shadow-lg"
+            onClick={handleWhatsApp}
+            className="w-full bg-green-500 py-2 rounded-lg hover:bg-green-600 transition shadow-green-500/50 hover:shadow-lg"
           >
-            Send Message 🚀
+            Send via WhatsApp 💬
           </button>
-
-          {status && (
-            <p className="mt-3 text-sm text-center text-green-400">
-              {status}
-            </p>
-          )}
-        </form>
+        </div>
 
       </div>
     </motion.section>

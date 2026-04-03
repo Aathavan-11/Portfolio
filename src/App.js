@@ -4,9 +4,8 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Achievements from "./components/Achievements";
-import Certificates from "./components/Certificates";  // ✅ ADDED
 import Resume from "./components/Resume";
-import Contact from "./components/Contact";
+import Contact from "./components/Contact"; // ✅ added
 import ParticleBackground from "./components/ParticleBackground";
 
 function App() {
@@ -19,9 +18,8 @@ function App() {
       <Skills />
       <Projects />
       <Achievements />
-      <Certificates />   {/* ✅ ADDED HERE */}
       <Resume />
-      <Contact />
+      <Contact /> {/* ✅ added */}
     </>
   );
 }
