@@ -21,7 +21,7 @@ export default function Contact() {
     }
 
     const text = encodeURIComponent(
-      `Hi Guhan,
+      `Hi Aathavan,
 
 Name: ${form.name}
 Email: ${form.email}
